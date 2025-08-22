@@ -1,0 +1,329 @@
+/* ===== CSS Variables ===== */
+:root {
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --max-width: 1180px;
+  --padding: clamp(16px, 3vw, 48px);
+  --gap: clamp(16px, 2.6vw, 28px);
+  --radius: 18px;
+  
+  /* Colors */
+  --blue-dark: #08111f;
+  --blue-mid: #0f1b33;
+  --text: #cdd6e5;
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+/* ===== Base Styles ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  background: var(--blue-dark);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+figure {
+  margin: 0;
+}
+
+/* ===== Typography ===== */
+h1 {
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(28px, 5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.2em;
+}
+
+p.lead {
+  font-size: clamp(16px, 2.2vw, 22px);
+  max-width: 70ch;
+  margin: 0.8em auto 0;
+}
+
+.sub {
+  font-size: clamp(14px, 1.8vw, 18px);
+  opacity: 0.85;
+  margin: 0.2em 0 1.1em;
+}
+
+/* ===== Layout ===== */
+.container {
+  width: min(100% - 2 * var(--padding), var(--max-width));
+  margin-inline: auto;
+  max-width: 100%;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.02);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(6, 12, 24, 0.55) 45%,
+    rgba(12, 22, 40, 0.85) 75%,
+    var(--blue-mid) 100%
+  );
+}
+
+.hero::before {
+  content: "▼";
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text);
+  opacity: 0.4;
+  font-size: 24px;
+  z-index: 2;
+}
+
+.hero .stage {
+  position: relative;
+  z-index: 1;
+  max-width: 80ch;
+  text-align: center;
+  padding: var(--padding);
+}
+
+/* ===== Section Blocks ===== */
+section.block {
+  padding: calc(var(--padding) * 2) 0;
+}
+
+
+
+.dark {
+  background: var(--blue-dark);
+  color: var(--text);
+  border-top: 1px solid #0e1626;
+  border-bottom: 1px solid #0e1626;
+}
+
+.light {
+  background: #0a1428;
+  color: var(--text);
+  border-top: 1px solid #132448;
+  border-bottom: 1px solid #132448;
+}
+
+/* ===== Two-Column Grid ===== */
+.grid {
+  display: grid;
+  gap: var(--gap);
+  align-items: center;
+}
+
+.two {
+  grid-template-columns: 1.15fr 0.85fr;
+  column-gap: calc(var(--gap) * 2.4);
+  row-gap: calc(var(--gap) * 1.2);
+}
+
+.text {
+  display: grid;
+}
+
+.text.right-align {
+  text-align: right;
+  align-items: end;
+  justify-items: end;
+}
+
+/* ===== Media Figures ===== */
+figure.media {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.light figure.media {
+  border-color: #243659;
+}
+
+figure.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+figure.media figcaption {
+  font-size: 13px;
+  opacity: 0.8;
+  padding: 8px 10px;
+}
+
+/* Swap order for alternating sections */
+.swap .text {
+  order: 2;
+}
+
+.swap figure {
+  order: 1;
+}
+
+/* ===== Gallery ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: calc(var(--padding) * 1.2) 0;
+  width: 100%;
+}
+
+.gallery .item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 1 / 1;
+  background: #0c1526;
+}
+
+.gallery .item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery .item .cap {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+/* ===== Duo Section ===== */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.col {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(12px, 2vw, 20px);
+  background: transparent;
+}
+
+.col h3 {
+  margin: 0.2em 0;
+  font-size: clamp(18px, 2.6vw, 24px);
+}
+
+.list {
+  display: grid;
+  gap: 0.4em;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.list li {
+  margin-left: 0.2em;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1079px) {
+  :root {
+    --padding: clamp(16px, 3.2vw, 40px);
+  }
+  
+  .two {
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(var(--gap) * 1.4);
+    row-gap: var(--gap);
+  }
+  
+  .text {
+    max-width: 60ch;
+  }
+  
+  h1 {
+    font-size: clamp(40px, 7vw, 80px);
+  }
+  
+  h2 {
+    font-size: clamp(26px, 4.4vw, 44px);
+  }
+  
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  section.block {
+    padding: calc(var(--padding) * 1.6) 0;
+  }
+  
+  .two {
+    grid-template-columns: 1fr;
+  }
+  
+  .swap .text {
+    order: 2;
+  }
+  
+  .swap figure {
+    order: 1;
+  }
+  
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .text,
+  .text.right-align {
+    text-align: center !important;
+    align-items: center !important;
+    justify-items: center !important;
+  }
+}
